@@ -1,0 +1,8 @@
+body { background: #f6f7fb; }
+.navbar-brand { font-weight: 700; }
+.card, .form-section { border-radius: 14px; border: 0; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+.form-section { background: white; padding: 20px; margin-bottom: 25px; }
+.table { background: white; }
+.page-title { font-weight: 700; margin-bottom: 20px; }
+.btn { border-radius: 8px; }
+.badge { font-size: .85rem; }

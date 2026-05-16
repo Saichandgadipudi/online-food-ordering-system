@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Orders</h2>
+<div class="form-section"><h5>Create Order</h5><form method="post" class="row g-3">
+  <div class="col-md-3"><select class="form-select" name="customer_id" required>{% for c in customers %}<option value="{{ c.customer_id }}">{{ c.customer_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select class="form-select" name="item_id" required>{% for item in menu_items %}<option value="{{ item.item_id }}">{{ item.item_name }} - ${{ "%.2f"|format(item.price|float) }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input class="form-control" type="number" name="quantity" min="1" value="1" required></div>
+  <div class="col-md-2"><input class="form-control" type="date" name="order_date"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Create Order</button></div>
+</form></div>
+<table class="table table-striped"><thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Order Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{ o.order_id }}</td><td>{{ o.customer.customer_name }}</td><td>{% for oi in o.order_items %}{{ oi.menu_item.item_name }} x {{ oi.quantity }} (${{ "%.2f"|format(oi.line_total|float) }})<br>{% endfor %}</td><td>{{ o.order_date }}</td><td><span class="badge bg-info">{{ o.order_status }}</span></td><td><form method="post" action="{{ url_for('delete_order', order_id=o.order_id) }}"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

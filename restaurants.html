@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Restaurants</h2>
+<div class="form-section"><h5>Add Restaurant</h5><form method="post" class="row g-3">
+  <div class="col-md-4"><input class="form-control" name="restaurant_name" placeholder="Restaurant Name" required></div>
+  <div class="col-md-4"><input class="form-control" name="location" placeholder="Location" required></div>
+  <div class="col-md-4"><input class="form-control" type="date" name="open_date"></div>
+  <div class="col-md-4"><input class="form-control" name="metadata_source" value="manual"></div>
+  <div class="col-md-4"><button class="btn btn-primary w-100">Add Restaurant</button></div>
+</form></div>
+<table class="table table-striped"><thead><tr><th>ID</th><th>Name</th><th>Location</th><th>Open Date</th><th>Metadata</th><th>Action</th></tr></thead><tbody>
+{% for r in restaurants %}<tr><td>{{ r.restaurant_id }}</td><td>{{ r.restaurant_name }}</td><td>{{ r.location }}</td><td>{{ r.open_date }}</td><td>{{ r.metadata_source }}</td><td><form method="post" action="{{ url_for('delete_restaurant', restaurant_id=r.restaurant_id) }}"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Payments</h2>
+<div class="form-section"><h5>Process Payment</h5><form method="post" class="row g-3">
+  <div class="col-md-5"><select class="form-select" name="order_id" required>{% for o in unpaid_orders %}<option value="{{ o.order_id }}">Order #{{ o.order_id }} - {{ o.customer.customer_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><select class="form-select" name="payment_method" required><option value="Card">Card</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="PayPal">PayPal</option></select></div>
+  <div class="col-md-3"><button class="btn btn-primary w-100">Process Payment</button></div>
+</form></div>
+<table class="table table-striped"><thead><tr><th>Payment ID</th><th>Order ID</th><th>Amount</th><th>Method</th><th>Status</th><th>Created</th></tr></thead><tbody>
+{% for p in payments %}<tr><td>{{ p.payment_id }}</td><td>{{ p.order_id }}</td><td>${{ "%.2f"|format(p.amount|float) }}</td><td>{{ p.payment_method }}</td><td>{{ p.payment_status }}</td><td>{{ p.created_at }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

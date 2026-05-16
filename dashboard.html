@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Summary Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card p-3"><h6>Total Customers</h6><h2>{{ total_customers }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Total Restaurants</h6><h2>{{ total_restaurants }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Total Orders</h6><h2>{{ total_orders }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Total Revenue</h6><h2>${{ "%.2f"|format(total_revenue|float) }}</h2></div></div>
+</div>
+<div class="card p-3 mb-4"><h5>Average Payment Amount</h5><p class="fs-4">${{ "%.2f"|format(average_payment|float) }}</p></div>
+<div class="card p-3">
+  <h5>Orders by Customer</h5>
+  <table class="table table-striped"><thead><tr><th>Customer</th><th>Order Count</th></tr></thead><tbody>
+  {% for row in orders_by_customer %}<tr><td>{{ row.customer_name }}</td><td>{{ row.order_count }}</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+<a href="{{ url_for('seed_data') }}" class="btn btn-secondary mt-3">Insert Sample Data</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Customers</h2>
+<div class="form-section"><h5>Add Customer</h5><form method="post" class="row g-3">
+  <div class="col-md-4"><input class="form-control" name="customer_name" placeholder="Customer Name" required></div>
+  <div class="col-md-4"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+  <div class="col-md-4"><input class="form-control" name="phone" placeholder="Phone" required></div>
+  <div class="col-md-4"><input class="form-control" type="date" name="registered_date"></div>
+  <div class="col-md-4"><input class="form-control" name="metadata_created_by" value="admin"></div>
+  <div class="col-md-4"><button class="btn btn-primary w-100">Add Customer</button></div>
+</form></div>
+<table class="table table-striped"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Registered</th><th>Metadata</th><th>Action</th></tr></thead><tbody>
+{% for c in customers %}<tr><td>{{ c.customer_id }}</td><td>{{ c.customer_name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.registered_date }}</td><td>{{ c.metadata_created_by }}</td><td><form method="post" action="{{ url_for('delete_customer', customer_id=c.customer_id) }}"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}
