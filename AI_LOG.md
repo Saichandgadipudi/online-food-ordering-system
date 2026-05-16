@@ -2,18 +2,18 @@
 
 ## Entry 1
 Tool: ChatGPT
+Prompt: I got an error in linking my git in teriminal
 
-Prompt: i need to continue project -3 read the document carefully and give me the result
 
-AI Output: The AI summarized the Project 3 requirements and recommended continuing with the Online Food Ordering System.
+AI Output: Close git and teriminal tabs and open only teriminal and check the version of git and try to link again.
 
-My Modification: I selected the Online Food Ordering System and verified that the database matched my project topic.
+My Modification: I have closed everything and tried again, it worked .
 
 ## Entry 2
 Tool: ChatGPT
 
-Prompt: give me source code all python, css and html files
+Prompt: check the code and give me if anything better that we can do.
 
-AI Output: The AI generated Flask, SQLAlchemy, HTML, CSS, README, normalization, AI log, and schema files.
+AI Output: Cheaked Flask, SQLAlchemy, HTML, CSS, README, normalization, AI log, and schema files everything is good according to the project requirement.
 
 My Modification: I reviewed the code and checked that it supports CRUD, relationship management, transaction logic, validation, and a dashboard.
